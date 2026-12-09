@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [unreleased]
 
+### Changed
+
+- The export macros (`#[query]`, `#[update]`, `#[init]`, etc.) and `export_candid!` no longer require `candid` as a direct dependency of the canister crate. Generated code now refers to candid through a hidden `ic_cdk::__candid` re-export (or `<crate>::__candid` when the `crate` attribute is set).
+
 ## [0.20.3] - 2026-09-15
 
 ### Added

@@ -21,6 +21,9 @@ pub mod storage;
 #[doc(inline)]
 pub use api::trap;
 
+#[doc(hidden)]
+pub use candid as __candid;
+
 #[doc(inline)]
 pub use macros::*;
 

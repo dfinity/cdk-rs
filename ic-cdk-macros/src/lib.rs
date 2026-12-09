@@ -45,8 +45,15 @@ where
 #[proc_macro]
 pub fn export_candid(input: TokenStream) -> TokenStream {
     let input: proc_macro2::TokenStream = input.into();
+    // With no explicit path, route through ic-cdk's hidden re-export so that
+    // dependents don't need `candid` as a direct dependency.
+    let candid_path = if input.is_empty() {
+        quote::quote! { ::ic_cdk::__candid }
+    } else {
+        input
+    };
     quote::quote! {
-        ::candid::export_service!(#input);
+        ::ic_cdk::__candid::export_service!(#candid_path);
 
         #[unsafe(no_mangle)]
         pub fn get_candid_pointer() -> *mut std::os::raw::c_char {
