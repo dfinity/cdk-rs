@@ -10,6 +10,7 @@ members = [
     "ic-cdk-timers",
     "ic0",
     "library/*",
+    "test-crates/*",
 ]
 resolver = "3"
 exclude = ["candid-extractor"]
