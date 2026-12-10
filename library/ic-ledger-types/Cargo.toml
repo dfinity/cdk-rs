@@ -7,7 +7,6 @@ license.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 description = "Types for interacting with the ICP ledger canister."
-homepage = "https://docs.rs/ic-ledger-types"
 documentation = "https://docs.rs/ic-ledger-types"
 readme = "README.md"
 keywords = ["internet-computer", "ledger"]

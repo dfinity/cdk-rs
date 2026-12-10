@@ -152,7 +152,7 @@ jobs:
           sudo apt-get install -y protobuf-compiler
       - name: Run clippy
         run: |
-          cargo hack clippy --feature-powerset --no-dev-deps --keep-going -- -D warnings
+          cargo hack clippy --feature-powerset --keep-going -- -D warnings
           cargo clippy --tests --benches --keep-going -- -D warnings
 
   doc:

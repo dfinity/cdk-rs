@@ -7,7 +7,6 @@ license.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 description = "Canister Developer Kit macros."
-homepage = "https://docs.rs/ic-cdk-macros"
 documentation = "https://docs.rs/ic-cdk-macros"
 readme = "README.md"
 categories = [
@@ -23,7 +22,6 @@ include = ["src", "Cargo.toml", "CHANGELOG.md", "LICENSE", "README.md"]
 proc-macro = true
 
 [dependencies]
-candid.workspace = true
 darling.workspace = true
 proc-macro2.workspace = true
 quote.workspace = true
