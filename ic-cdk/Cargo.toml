@@ -7,7 +7,6 @@ license.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 description = "Canister Developer Kit for the Internet Computer."
-homepage = "https://docs.rs/ic-cdk"
 documentation = "https://docs.rs/ic-cdk"
 readme = "README.md"
 categories = [

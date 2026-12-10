@@ -7,7 +7,6 @@ license.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 description = "Canister Developer Kit macros."
-homepage = "https://docs.rs/ic-cdk-macros"
 documentation = "https://docs.rs/ic-cdk-macros"
 readme = "README.md"
 categories = [

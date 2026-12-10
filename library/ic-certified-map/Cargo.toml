@@ -7,7 +7,6 @@ license.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 description = "Merkleized map data structure."
-homepage = "https://docs.rs/ic-certified-map"
 documentation = "https://docs.rs/ic-certified-map"
 readme = "README.md"
 categories = [
