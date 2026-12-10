@@ -259,9 +259,9 @@ fn dfn_macro(
         quote! {
             let arg_bytes = #cratename::api::msg_arg_data();
             let arg_bytes: &[u8] = if arg_bytes.is_empty() { b"DIDL\x00\x00" } else { &arg_bytes };
-            let mut decoder_config = ::candid::DecoderConfig::new();
+            let mut decoder_config = #cratename::__candid::DecoderConfig::new();
             decoder_config.set_skipping_quota(10000);
-            let ( #( #arg_tuple, )* ) = ::candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
+            let ( #( #arg_tuple, )* ) = #cratename::__candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
         }
     };
 
@@ -305,9 +305,9 @@ fn dfn_macro(
             }
         } else {
             match return_length {
-                0 => quote! { ::candid::utils::encode_one(()).unwrap() },
-                1 => quote! { ::candid::utils::encode_one(result).unwrap() },
-                _ => quote! { ::candid::utils::encode_args(result).unwrap() },
+                0 => quote! { #cratename::__candid::utils::encode_one(()).unwrap() },
+                1 => quote! { #cratename::__candid::utils::encode_one(result).unwrap() },
+                _ => quote! { #cratename::__candid::utils::encode_args(result).unwrap() },
             }
         };
         quote! {
@@ -322,15 +322,15 @@ fn dfn_macro(
     } else {
         let annotation = match method {
             MethodType::Query if attrs.composite => {
-                quote! { #[::candid::candid_method(composite_query, rename = #function_name)] }
+                quote! { #[#cratename::__candid::candid_method(composite_query, rename = #function_name)] }
             }
             MethodType::Query => {
-                quote! { #[::candid::candid_method(query, rename = #function_name)] }
+                quote! { #[#cratename::__candid::candid_method(query, rename = #function_name)] }
             }
             MethodType::Update => {
-                quote! { #[::candid::candid_method(update, rename = #function_name)] }
+                quote! { #[#cratename::__candid::candid_method(update, rename = #function_name)] }
             }
-            MethodType::Init => quote! { #[::candid::candid_method(init)] },
+            MethodType::Init => quote! { #[#cratename::__candid::candid_method(init)] },
             _ => quote! {},
         };
         let mut dummy_fun = fun.clone();
@@ -461,7 +461,7 @@ mod test {
             fn #fn_name() {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let result = query();
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(()).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(()).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -475,7 +475,7 @@ mod test {
         };
         // 1. The #[candid_method] over a dummy function
         let expected = quote! {
-            #[::candid::candid_method(query, rename = "query")]
+            #[::ic_cdk::__candid::candid_method(query, rename = "query")]
             #[allow(unused_variables)]
             fn __candid_method_query() { panic!("candid dummy function called") }
         };
@@ -510,7 +510,7 @@ mod test {
             fn #fn_name() {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let result = query();
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(result).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(result).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -546,7 +546,7 @@ mod test {
             fn #fn_name() {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let result = query();
-                    let bytes: Vec<u8> = ::candid::utils::encode_args(result).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_args(result).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -582,11 +582,11 @@ mod test {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let arg_bytes = ::ic_cdk::api::msg_arg_data();
                     let arg_bytes: &[u8] = if arg_bytes.is_empty() { b"DIDL\x00\x00" } else { &arg_bytes };
-                    let mut decoder_config = ::candid::DecoderConfig::new();
+                    let mut decoder_config = ::ic_cdk::__candid::DecoderConfig::new();
                     decoder_config.set_skipping_quota(10000);
-                    let (a,) = ::candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
+                    let (a,) = ::ic_cdk::__candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
                     let result = query(a);
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(()).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(()).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -622,11 +622,11 @@ mod test {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let arg_bytes = ::ic_cdk::api::msg_arg_data();
                     let arg_bytes: &[u8] = if arg_bytes.is_empty() { b"DIDL\x00\x00" } else { &arg_bytes };
-                    let mut decoder_config = ::candid::DecoderConfig::new();
+                    let mut decoder_config = ::ic_cdk::__candid::DecoderConfig::new();
                     decoder_config.set_skipping_quota(10000);
-                    let (a, b,) = ::candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
+                    let (a, b,) = ::ic_cdk::__candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
                     let result = query(a, b);
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(()).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(()).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -662,11 +662,11 @@ mod test {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let arg_bytes = ::ic_cdk::api::msg_arg_data();
                     let arg_bytes: &[u8] = if arg_bytes.is_empty() { b"DIDL\x00\x00" } else { &arg_bytes };
-                    let mut decoder_config = ::candid::DecoderConfig::new();
+                    let mut decoder_config = ::ic_cdk::__candid::DecoderConfig::new();
                     decoder_config.set_skipping_quota(10000);
-                    let (a, b,) = ::candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
+                    let (a, b,) = ::ic_cdk::__candid::utils::decode_args_with_config(arg_bytes, &decoder_config).unwrap();
                     let result = query(a, b);
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(result).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(result).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -701,7 +701,7 @@ mod test {
             fn #fn_name() {
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let result = query();
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(()).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(()).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -739,7 +739,7 @@ mod test {
                     let arg_bytes = ::ic_cdk::api::msg_arg_data();
                     let a = custom_decoder(arg_bytes);
                     let result = query(a);
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(()).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(()).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -753,7 +753,7 @@ mod test {
         };
         // 1. The #[candid_method] over a dummy function
         let expected = quote! {
-            #[::candid::candid_method(query, rename = "query")]
+            #[::ic_cdk::__candid::candid_method(query, rename = "query")]
             #[allow(unused_variables)]
             fn __candid_method_query(arg_bytes: Vec<u8>) { panic!("candid dummy function called") }
         };
@@ -802,7 +802,7 @@ mod test {
         };
         // 1. The #[candid_method] over a dummy function
         let expected = quote! {
-            #[::candid::candid_method(query, rename = "query")]
+            #[::ic_cdk::__candid::candid_method(query, rename = "query")]
             #[allow(unused_variables)]
             fn __candid_method_query() -> Vec<u8> { panic!("candid dummy function called") }
         };
@@ -846,7 +846,7 @@ mod test {
                 }
                 ::ic_cdk::futures::internals::in_query_executor_context(|| {
                     let result = query();
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(()).unwrap();
+                    let bytes: Vec<u8> = ::ic_cdk::__candid::utils::encode_one(()).unwrap();
                     ::ic_cdk::api::msg_reply(bytes);
                 });
             }
@@ -882,7 +882,7 @@ mod test {
             fn #fn_name() {
                 ic_cdk_old::futures::internals::in_query_executor_context(|| {
                     let result = query();
-                    let bytes: Vec<u8> = ::candid::utils::encode_one(result).unwrap();
+                    let bytes: Vec<u8> = ic_cdk_old::__candid::utils::encode_one(result).unwrap();
                     ic_cdk_old::api::msg_reply(bytes);
                 });
             }

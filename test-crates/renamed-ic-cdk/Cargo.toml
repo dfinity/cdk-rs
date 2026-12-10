@@ -1,0 +1,14 @@
+[package]
+name = "test-renamed-ic-cdk"
+version = "0.0.0"
+authors.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish = false
+description = "Checks the export macros and `export_candid!` with a renamed `ic-cdk`."
+
+[dependencies]
+candid.workspace = true
+my_cdk = { package = "ic-cdk", path = "../../ic-cdk" }
