@@ -22,7 +22,6 @@ include = ["src", "Cargo.toml", "CHANGELOG.md", "LICENSE", "README.md"]
 proc-macro = true
 
 [dependencies]
-candid.workspace = true
 darling.workspace = true
 proc-macro2.workspace = true
 quote.workspace = true
