@@ -31,11 +31,11 @@ prost-build.workspace = true
 
 [dev-dependencies]
 candid_parser.workspace = true
-cargo_metadata.workspace = true
-env_logger.workspace = true
+cargo_metadata = "0.23.1"
+env_logger = "0.11.9"
 futures.workspace = true
 hex.workspace = true
 ic-btc-interface.workspace = true
-ic-vetkd-utils.workspace = true
-pocket-ic.workspace = true
-reqwest = { workspace = true, features = ["blocking"] }
+ic-vetkd-utils = { git = "https://github.com/dfinity/ic", rev = "95231520" }
+pocket-ic = { git = "https://github.com/dfinity/ic", tag = "release-2026-10-08_03-33-base" }
+reqwest = { version = "0.13.2", features = ["blocking"] }

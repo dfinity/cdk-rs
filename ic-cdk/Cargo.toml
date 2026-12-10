@@ -37,8 +37,8 @@ serde.workspace = true
 thiserror.workspace = true
 
 [dev-dependencies]
-anyhow.workspace = true
+anyhow = "1.0.102"
 candid_parser.workspace = true
 futures.workspace = true
-rstest.workspace = true
-trybuild.workspace = true
+rstest = "0.26.1"
+trybuild = "1.0.116"

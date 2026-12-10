@@ -59,21 +59,11 @@ syn = "2"
 thiserror = "2.0"
 
 # Dependencies only used in dev/test code
-anyhow = "1.0.102"
 async-channel = "2.5.0"
-bincode2 = "2.0.1"
-cargo_metadata = "0.23.1"
-env_logger = "0.11.9"
 futures = "0.3"
-ic-vetkd-utils = { git = "https://github.com/dfinity/ic", rev = "95231520" }
 lazy_static = "1.5.0"
-pocket-ic = { git = "https://github.com/dfinity/ic", tag = "release-2026-10-08_03-33-base" }
 prost = "0.14.3"
 prost-build = "0.14.3"
-reqwest = "0.13.2"
-rstest = "0.26.1"
-serde_cbor = "0.11"
-trybuild = "1.0.116"
 
 [profile.canister-release]
 inherits = "release"
